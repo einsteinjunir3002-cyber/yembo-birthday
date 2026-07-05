@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sandrine! 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Effects -->
+    <div id="background-effects">
+        <div class="stars"></div>
+        <div class="clouds"></div>
+        <div id="particles-container"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+    <div id="cursor-trail"></div>
+
+    <!-- Welcome / Tap to Begin Overlay -->
+    <div id="welcome-screen" class="glass-overlay">
+        <div class="welcome-content">
+            <div class="envelope-intro" id="intro-envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                    <p class="tap-text">Tap to Open</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="birthday-music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Player Controls -->
+    <div id="music-player" class="glassmorphism">
+        <div class="track-info">
+            <span class="music-icon">🎵</span>
+            <div class="visualizer">
+                <span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="controls">
+            <button id="play-pause-btn">▶️</button>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="content-container" class="hidden">
+        
+        <!-- Hero Section -->
+        <header id="hero">
+            <h1 class="cinematic-title">Happy Birthday</h1>
+            <h2 class="cinematic-name">Sandrine Yembo</h2>
+        </header>
+
+        <!-- Memory Timeline -->
+        <section id="memory-timeline" class="section-container">
+            <h2 class="section-title">Our Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content glassmorphism">
+                        <h3>2020</h3>
+                        <p>The beginning of an amazing friendship.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content glassmorphism">
+                        <h3>Meeting</h3>
+                        <p>When our paths finally crossed.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content glassmorphism">
+                        <h3>Late night studies</h3>
+                        <p>Pretending to study while actually just talking for hours.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content glassmorphism">
+                        <h3>Assignment pressure</h3>
+                        <p>Surviving deadlines together.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content glassmorphism">
+                        <h3>Indomie adventures</h3>
+                        <p>The official fuel of our friendship 🍜</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content glassmorphism">
+                        <h3>Kalypo breaks</h3>
+                        <p>CEO of stealing Kalypo, remember?</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content glassmorphism">
+                        <h3>Countless laughs</h3>
+                        <p>Moments I'll never forget.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content glassmorphism">
+                        <h3>Today</h3>
+                        <p>Celebrating the incredible person you are.</p>
+                        <p class="highlight">Happy Birthday Sandrine ❤️</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Experience -->
+        <section id="photo-experience" class="section-container">
+            <h2 class="section-title">Memories Gallery</h2>
+            <p class="subtitle">Tap on a photo for a surprise</p>
+            <div id="photo-grid" class="masonry-grid">
+                <!-- Polaroid cards will be injected here by JS -->
+            </div>
+        </section>
+
+        <!-- Photo Modal -->
+        <div id="photo-modal" class="modal glass-overlay hidden">
+            <span class="close-modal">&times;</span>
+            <div class="modal-content">
+                <img id="modal-img" src="" alt="Memory">
+                <p id="modal-caption" class="handwriting"></p>
+            </div>
+        </div>
+
+        <!-- Video Experience -->
+        <section id="video-experience" class="section-container">
+            <h2 class="section-title">Moments in Motion</h2>
+            <div id="video-grid" class="video-container">
+                <!-- Video cards injected here -->
+            </div>
+        </section>
+
+        <!-- Video Modal -->
+        <div id="video-modal" class="modal glass-overlay hidden">
+            <span class="close-video-modal">&times;</span>
+            <div class="modal-content video-wrapper">
+                <video id="modal-video" controls controlsList="nodownload">
+                    <source src="" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <!-- Scrapbook -->
+        <section id="scrapbook" class="section-container">
+            <h2 class="section-title">Digital Scrapbook</h2>
+            <div class="scrapbook-container glassmorphism">
+                <div class="scrapbook-page">
+                    <h3 class="handwriting">Chapter 1: The Indomie Diaries</h3>
+                    <p>No late-night study session was ever complete without it.</p>
+                    <div class="tape"></div>
+                    <div class="doodle heart-doodle"></div>
+                </div>
+                <div class="scrapbook-page">
+                    <h3 class="handwriting">Chapter 2: Kalypo Heists</h3>
+                    <p>Still waiting for Kalypo to become big again...</p>
+                    <div class="tape"></div>
+                    <div class="doodle star-doodle"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reasons You're Amazing -->
+        <section id="reasons-amazing" class="section-container">
+            <h2 class="section-title">30 Reasons You're Amazing</h2>
+            <div class="cards-grid" id="reasons-grid">
+                <!-- Flipping cards injected here -->
+            </div>
+        </section>
+
+        <!-- Surprise Envelope -->
+        <section id="surprise-envelope" class="section-container">
+            <h2 class="section-title">A Letter for You</h2>
+            <div class="letter-container">
+                <div class="envelope" id="main-envelope">
+                    <div class="flap"></div>
+                    <div class="letter glassmorphism">
+                        <h3 class="handwriting">Happy Birthday, Sandrine Yembo! 🎉❤️</h3>
+                        <p class="handwriting">
+                            Wishing you the happiest of birthdays to someone who has made so many moments unforgettable. Ever since we met around 2020–2021, life has been filled with laughter, fun, and countless memories that I'll always treasure.
+                        </p>
+                        <p class="handwriting">
+                            From our late-night study sessions, racing against deadlines to submit assignments on time, to somehow finding the time to sneak out for Indomie, those moments were always worth it. And who could ever forget our beloved Kalypo drinks? It's still a shame they've reduced the size! 😂 Those little traditions made even the most stressful days enjoyable because we were together.
+                        </p>
+                        <p class="handwriting">
+                            Looking back, I realize it wasn't just the memories we made—it was the friendship that made them so special. Thank you for being someone who could turn pressure into laughter and ordinary days into unforgettable ones.
+                        </p>
+                        <p class="handwriting">
+                            As you celebrate another year today, I pray that God blesses you with good health, endless happiness, success in everything you do, and many more beautiful memories ahead. May this new chapter bring you peace, opportunities, and all the joy your heart can hold.
+                        </p>
+                        <p class="handwriting">
+                            Happy Birthday once again, Sandrine! Keep smiling, keep shining, and never stop being the amazing person you are. Here's to many more years of friendship, laughter, late-night conversations, Indomie runs, and memories we'll continue to create together.
+                        </p>
+                        <p class="handwriting">Enjoy your special day—you truly deserve it! 🥳🎂🎈</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Cake -->
+        <section id="interactive-cake" class="section-container">
+            <h2 class="section-title">Make a Wish!</h2>
+            <p class="subtitle">Tap the candles to blow them out</p>
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="layer layer-bottom"></div>
+                    <div class="layer layer-middle"></div>
+                    <div class="layer layer-top">
+                        <div class="icing"></div>
+                        <div class="candles" id="candles-container">
+                            <!-- Candles injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h1 id="wish-text" class="hidden cinematic-title">Make a Wish ❤️</h1>
+        </section>
+
+        <!-- Grand Finale -->
+        <section id="grand-finale" class="section-container">
+            <div class="finale-content">
+                <h1 class="huge-title">Happy Birthday</h1>
+                <h1 class="huge-name">Sandrine Yembo</h1>
+                <p class="finale-text glassmorphism">
+                    Thank you for all the laughs,<br>
+                    the late-night studies,<br>
+                    the Indomie adventures,<br>
+                    and the unforgettable Kalypo moments.<br><br>
+                    May your smile never fade.<br>
+                    May this year be your best one yet.<br>
+                    Keep shining.<br><br>
+                    ❤️
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
